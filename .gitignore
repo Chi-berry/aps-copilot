@@ -1,0 +1,22 @@
+node_modules/
+config/
+data/
+.env*
+*.sqlite*
+*.log
+coverage/
+.local/
+*.pem
+*.key
+*.pfx
+*.dpapi
+*.zip
+# 本地排产与接口导出文件，仅跟踪仓库自带的合成样例
+schedule.json
+!/examples/schedule.json
+response.json
+trial.json
+sites.json
+*.db
+*.db-wal
+*.db-shm
