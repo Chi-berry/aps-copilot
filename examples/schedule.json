@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "base_time": "2026-12-18 08:00:00",
+  "machines": [
+    {
+      "id": "M01",
+      "name": "加工中心-01"
+    },
+    {
+      "id": "M02",
+      "name": "放电机-02"
+    },
+    {
+      "id": "M03",
+      "name": "检测台-03"
+    }
+  ],
+  "groups": [
+    {
+      "business_id": "SO-1001",
+      "due_ms": 32400000
+    },
+    {
+      "business_id": "SO-1002",
+      "due_ms": 43200000
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T1",
+      "record_id": "R1",
+      "part_code": "AX-101",
+      "code": "NC",
+      "stage_order": 1,
+      "group": 0,
+      "machine": 0,
+      "start_ms": 0,
+      "end_ms": 10800000
+    },
+    {
+      "task_id": "T2",
+      "record_id": "R1",
+      "part_code": "AX-101",
+      "code": "EDM",
+      "stage_order": 2,
+      "group": 0,
+      "machine": 1,
+      "start_ms": 10800000,
+      "end_ms": 32400000
+    },
+    {
+      "task_id": "T3",
+      "record_id": "R1",
+      "part_code": "AX-101",
+      "code": "QC",
+      "stage_order": 3,
+      "group": 0,
+      "machine": 2,
+      "start_ms": 32400000,
+      "end_ms": 36000000
+    },
+    {
+      "task_id": "T4",
+      "record_id": "R2",
+      "part_code": "AX-102",
+      "code": "NC",
+      "stage_order": 1,
+      "group": 0,
+      "machine": 0,
+      "start_ms": 10800000,
+      "end_ms": 14400000
+    },
+    {
+      "task_id": "T5",
+      "record_id": "R2",
+      "part_code": "AX-102",
+      "code": "QC",
+      "stage_order": 2,
+      "group": 0,
+      "machine": 2,
+      "start_ms": 14400000,
+      "end_ms": 21600000
+    },
+    {
+      "task_id": "T6",
+      "record_id": "R3",
+      "part_code": "BX-201",
+      "code": "NC",
+      "stage_order": 1,
+      "group": 1,
+      "machine": 0,
+      "start_ms": 14400000,
+      "end_ms": 28800000
+    },
+    {
+      "task_id": "T7",
+      "record_id": "R3",
+      "part_code": "BX-201",
+      "code": "QC",
+      "stage_order": 2,
+      "group": 1,
+      "machine": 2,
+      "start_ms": 28800000,
+      "end_ms": 32400000
+    }
+  ]
+}

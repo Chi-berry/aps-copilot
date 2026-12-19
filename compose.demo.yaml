@@ -1,0 +1,25 @@
+services:
+  ocean-demo:
+    build:
+      context: .
+      target: ocean-demo
+    image: aps-copilot-ocean-demo:0.6.0
+    # 这 1 GiB 同时包含模拟 Ocean、AS 和演示用 Copilot。
+    mem_limit: 1024m
+    memswap_limit: 1024m
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:3090:3090"
+    environment:
+      APS_KEEP: "${APS_KEEP:-5}"
+      OCEAN_DEMO_HOST: "0.0.0.0"
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:?请先设置 DEEPSEEK_API_KEY}"
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=8m,mode=1777
+    volumes:
+      - demo_data:/var/lib/aps-copilot
+volumes:
+  demo_data:

@@ -1,0 +1,39 @@
+{
+  "name": "aps-copilot",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "init": "node src/init.js",
+    "start": "node --max-old-space-size=2048 src/server.js",
+    "demo": "node --max-old-space-size=640 ocean/demo.js",
+    "demo:deepseek": "node --max-old-space-size=640 ocean/demo.js --deepseek",
+    "key": "node examples/key.js",
+    "deepseek": "node --max-old-space-size=512 examples/mini.js --deepseek",
+    "ocean": "npm run demo",
+    "demo:standalone": "node --max-old-space-size=640 src/server.js --demo",
+    "trace": "node examples/trace.js",
+    "mini": "node --max-old-space-size=512 examples/mini.js",
+    "memory": "node examples/memory.js --production",
+    "import": "node src/import.js",
+    "test": "node --test --test-concurrency=1 test/chat.test.js test/deepseek.test.js",
+    "test:trial": "node --test test/trial.test.js",
+    "test:ocean": "node --test --test-name-pattern=\"DeepSeek 联网\" test/ocean.test.js",
+    "test:api": "node --test --test-name-pattern=\"厂区之间|相同会话|线上模型|每厂最多|selectionId|重复推送|选中行\" test/http.test.js",
+    "mini:stats": "node --max-old-space-size=512 examples/mini.js --stats"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-agent": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-agent-loop": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session-data-persisted": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session-projection": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-session-store": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4"
+  }
+}

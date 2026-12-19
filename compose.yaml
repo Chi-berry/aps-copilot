@@ -1,0 +1,25 @@
+services:
+  copilot:
+    build: .
+    image: aps-copilot:0.6.0
+    restart: unless-stopped
+    # 与 compose.demo.yaml 的 1024 MiB 合计 4 GiB。内存和交换空间合计也受此限额约束。
+    mem_limit: 3072m
+    memswap_limit: 3072m
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 65s
+    ports:
+      - "127.0.0.1:3088:3088"
+    environment:
+      APS_KEEP: "${APS_KEEP:-5}"
+      APS_MAX_MB: "${APS_MAX_MB:-32}"
+      APS_CONCURRENCY: "${APS_CONCURRENCY:-40}"
+      APS_SITE_CONCURRENCY: "${APS_SITE_CONCURRENCY:-5}"
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:?请设置 DeepSeek 密钥}"
+    volumes:
+      - aps_data:/var/lib/aps-copilot
+volumes:
+  aps_data:

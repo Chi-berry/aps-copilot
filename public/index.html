@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>APS-Copilot · 排产问答</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="icon-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.4 3 3 0 0 0-1.6 2.4M12 16.8v.2"/></symbol>
+    <symbol id="icon-plant" viewBox="0 0 24 24"><path d="M3 20V4h4l1 8 6-4v4l7-4v12zM7 16h1m3.5 0h1m3.5 0h1"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 4v6h-6M4 20v-6h6M20 10a8.2 8.2 0 0 0-15.5-1M4 14a8.2 8.2 0 0 0 15.5 1"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-summary" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 16v-3m4.5 3V8m4.5 8v-5"/></symbol>
+    <symbol id="icon-delay" viewBox="0 0 24 24"><path d="M10 4a2.3 2.3 0 0 1 4 0l7.3 13a2.2 2.2 0 0 1-2 3H4.7a2.2 2.2 0 0 1-2-3zM12 9v4m0 3v.2"/></symbol>
+    <symbol id="icon-device" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8 20h8m-4 0v-3M7 11l3-2 3 2 4-3"/></symbol>
+    <symbol id="icon-compare" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+    <symbol id="icon-part" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="icon-choose" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+  </svg>
+
+  <aside id="sidebar" aria-label="查询范围">
+    <div class="brand"><img src="/mark.svg" alt="" width="33" height="33">APS-Copilot
+      <button class="icon-button" id="close-sidebar" aria-label="收起侧栏"><svg><use href="#icon-close"/></svg></button>
+    </div>
+    <button class="new-chat" id="new-chat" disabled><svg><use href="#icon-plus"/></svg>新对话</button>
+    <label for="site">厂区</label>
+    <div class="select-wrap">
+      <svg><use href="#icon-plant"/></svg>
+      <select id="site" disabled></select>
+      <svg><use href="#icon-down"/></svg>
+    </div>
+    <div class="run-heading">
+      <h2 id="runs-title">排产批次</h2>
+      <button class="icon-button" id="refresh" aria-label="刷新批次" title="刷新批次" disabled><svg><use href="#icon-refresh"/></svg></button>
+    </div>
+    <nav id="runs" aria-labelledby="runs-title"></nav>
+    <p class="scope-note">切换厂区或批次会清空对话</p>
+  </aside>
+  <button id="backdrop" aria-label="收起侧栏" hidden></button>
+
+  <main>
+    <header>
+      <button class="icon-button" id="toggle" aria-label="切换侧栏" aria-controls="sidebar"><svg><use href="#icon-panel"/></svg></button>
+      <h1>排产问答</h1>
+      <span id="scope"></span>
+      <span id="mode" hidden></span>
+      <button class="icon-button" id="help-button" title="使用说明" aria-label="使用说明"><svg><use href="#icon-help"/></svg></button>
+    </header>
+    <div id="stream">
+      <section id="notice" role="status">
+        <img src="/mark.svg" width="38" height="38" alt="">
+        <h2 id="notice-title">正在读取排产批次…</h2>
+        <p id="notice-text"></p>
+        <button id="retry" class="secondary" hidden>重新加载</button>
+      </section>
+      <section id="welcome" hidden>
+        <div class="hero">
+          <div class="stamp"><svg><use href="#icon-clock"/></svg><span id="as-of"></span><span id="source"></span></div>
+          <h2>想了解本次排产的哪些细节？</h2>
+          <ul id="metrics"></ul>
+          <svg class="timeline" viewBox="0 0 236 150" aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#c8dedb"/></pattern>
+              <radialGradient id="fade"><stop offset="35%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/></radialGradient>
+              <mask id="soft"><rect width="236" height="150" fill="url(#fade)"/></mask>
+            </defs>
+            <rect width="236" height="150" fill="url(#grid)" mask="url(#soft)"/>
+            <g stroke="#83c8bc" stroke-width="1.5" fill="none"><path d="M66 35v23h24v29h42v28"/><path d="M157 24v105" stroke-dasharray="3 5"/></g>
+            <rect x="26" y="28" width="63" height="14" rx="5" fill="#bae7df"/>
+            <rect x="52" y="54" width="85" height="14" rx="5" fill="#58bfad"/>
+            <rect x="81" y="80" width="68" height="14" rx="5" fill="#008c7c"/>
+            <rect x="115" y="106" width="88" height="14" rx="5" fill="#b0e7df"/>
+            <rect x="115" y="106" width="42" height="14" rx="5" fill="#5dcab4"/>
+            <path d="m157 13 7 7-7 7-7-7Z" fill="#008c7c"/>
+            <circle cx="190" cy="61" r="14" fill="#e2f6f2"/>
+            <path d="m184 61 4 4 8-9" fill="none" stroke="#008c7c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>推荐问题</h3>
+        <div id="suggestions"></div>
+      </section>
+      <section id="messages" role="log" aria-label="对话" hidden></section>
+    </div>
+    <footer>
+      <form id="composer">
+        <textarea id="question" rows="1" maxlength="500" aria-label="输入排产问题" placeholder="输入排产问题，可包含零件号或设备名称…" disabled></textarea>
+        <div class="actions">
+          <span id="batch"></span>
+          <button type="submit" id="send" title="发送" aria-label="发送" disabled><svg><use href="#icon-send"/></svg></button>
+        </div>
+      </form>
+      <small id="hint">仅查询排产业务数据，结果以所选批次为准</small>
+    </footer>
+  </main>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <form method="dialog"><button class="icon-button" aria-label="关闭"><svg><use href="#icon-close"/></svg></button></form>
+    <h2 id="help-title">使用说明</h2>
+    <p>选择厂区和排产批次，默认查看该厂区的最新批次。时间按厂区当地时间显示。</p>
+    <p>每次提问请写明要查询的对象。可以直接问「哪些订单预计延期？」</p>
+    <ul id="examples"></ul>
+    <p>回答来自排产记录，计划时间与实际执行时间可能不同。这里不解释排产算法，也不能修改计划。</p>
+    <p>按 Enter 发送，Shift + Enter 换行。</p>
+  </dialog>
+  <dialog id="login" aria-labelledby="login-title">
+    <img src="/mark.svg" width="38" height="38" alt="">
+    <h2 id="login-title">访问 APS-Copilot</h2>
+    <form id="credentials" method="post">
+      <label for="token">访问口令</label>
+      <input id="token" type="password" autocomplete="current-password" required>
+      <p id="login-error" role="alert"></p>
+      <button type="submit">进入排产问答</button>
+    </form>
+  </dialog>
+</body>
+</html>

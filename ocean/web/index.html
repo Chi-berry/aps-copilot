@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>排产结果 · OCEAN 生产计划</title>
+  <link rel="stylesheet" href="/ocean/ocean.css">
+  <script type="module" src="/ocean/ocean.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+    <symbol id="factory" viewBox="0 0 24 24"><path d="M3 20V4h4l1 8 6-4v4l7-4v12zM7 16h1m3 0h1m3 0h1"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="refresh-icon" viewBox="0 0 24 24"><path d="M20 4v6h-6M4 20v-6h6M20 10A8.3 8.3 0 0 0 4 9m0 5a8.3 8.3 0 0 0 16 1"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4 0v-4M7 12l3-3 3 2 4-3"/></symbol>
+    <symbol id="warning" viewBox="0 0 24 24"><path d="m10 4-8 14q-1 2 2 2h16q3 0 2-2L14 4q-2-3-4 0ZM12 9v4m0 3v.1"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="assistant-icon" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-6 4zM8 10h.1M12 10h.1M16 10h.1"/></symbol>
+  </svg>
+  <header>
+    <div class="frame bar">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="#4cdfff" d="M2 20a18 18 0 0 1 35-6C24 5 17 25 2 20Z"/>
+          <path fill="#fff" d="M2 23c16 5 23-17 36-5C28 15 22 40 2 23Z"/>
+          <path fill="#4cdfff" d="M6 31c16 9 23-9 32-9A18 18 0 0 1 6 31Z"/>
+        </svg>OCEAN
+      </div>
+      <nav aria-label="生产计划">
+        <button id="results" aria-current="page">排产结果</button>
+        <button id="history">批次记录</button>
+      </nav>
+      <span id="environment" hidden></span>
+      <label class="site-picker">
+        <svg><use href="#factory"/></svg>
+        <select id="site" aria-label="厂区" disabled><option>选择厂区</option></select>
+        <svg><use href="#down"/></svg>
+      </label>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="heading">
+      <div>
+        <div class="title"><h1 id="title">排产结果</h1><span id="badge" class="tag" hidden></span></div>
+        <div class="caption"><svg><use href="#clock"/></svg><span id="subtitle">正在获取批次…</span></div>
+      </div>
+      <div class="actions">
+        <label id="run-picker">排产批次<select id="run" disabled></select></label>
+        <button id="refresh" title="刷新数据"><svg><use href="#refresh-icon"/></svg>刷新</button>
+        <button id="schedule" class="primary" disabled hidden><svg><use href="#play"/></svg>重新排产</button>
+      </div>
+    </div>
+    <div id="message" role="status" hidden></div>
+    <section id="overview" class="panel metrics" aria-label="本批次概览" hidden>
+      <div><svg><use href="#layers"/></svg><div>排产任务<strong id="tasks"></strong></div></div>
+      <div><svg><use href="#cube"/></svg><div>零件记录<strong id="parts"></strong></div></div>
+      <div><svg><use href="#screen"/></svg><div>已排设备<strong id="machines"></strong></div></div>
+      <div id="risk"><svg><use href="#warning"/></svg><div>预计延期组<strong id="late"></strong></div></div>
+      <div class="ratio"><div><span>预计按期率</span><strong id="ratio"></strong></div>
+        <progress id="rate" aria-label="预计按期交付组占比"></progress>
+        <span id="groups"></span>
+      </div>
+    </section>
+    <section id="details" class="panel" aria-label="排产明细" hidden>
+      <div class="toolbar">
+        <h2>排产明细</h2>
+        <div class="filters">
+          <label class="search">
+            <svg><use href="#search"/></svg>
+            <input id="keyword" type="search" autocomplete="off" placeholder="搜索零件号、业务单号或设备" aria-label="搜索零件号、业务单号或设备">
+          </label>
+          <select id="status" aria-label="交付组状态">
+            <option value="">全部交付状态</option>
+            <option value="late">预计延期</option>
+            <option value="ontime">预计按期</option>
+          </select>
+          <button id="reset" class="link" disabled>重置</button>
+        </div>
+      </div>
+      <div class="scroll" id="grid" tabindex="0" role="region" aria-label="任务明细，可横向滚动">
+        <table>
+          <thead>
+            <tr>
+              <th>序号</th><th>零件号</th><th>业务单号</th><th>工序</th><th>计划设备</th>
+              <th><button data-sort="start">计划开始</button></th>
+              <th><button data-sort="end">计划结束</button></th>
+              <th><button data-sort="due">交期 T0</button></th>
+              <th>交付组状态</th><th class="last">操作</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span id="count" aria-live="polite"></span>
+        <select id="size" aria-label="每页条数">
+          <option value="10">10 条 / 页</option>
+          <option value="20">20 条 / 页</option>
+          <option value="50">50 条 / 页</option>
+        </select>
+        <button id="prev" aria-label="上一页"><svg><use href="#down"/></svg></button>
+        <input id="page-number" type="number" min="1" step="1" inputmode="numeric" aria-label="跳转到指定页" hidden>
+        <span id="page"></span>
+        <button id="next" aria-label="下一页"><svg><use href="#down"/></svg></button>
+      </div>
+    </section>
+    <section class="panel scroll" id="records" aria-label="本厂区排产记录" hidden>
+      <table>
+        <thead><tr><th>批次号</th><th id="time-column">排产时间</th><th>来源</th><th>排产任务</th><th>零件记录</th><th>已排设备</th><th class="last">操作</th></tr></thead>
+        <tbody id="batches"></tbody>
+      </table>
+    </section>
+    <footer id="footnote" hidden>
+      <span>时间按厂区本地时间显示，交付组以最后一项任务的计划结束时间判定是否延期。</span>
+      <span id="selection" aria-live="polite"></span>
+    </footer>
+  </main>
+  <dialog id="confirm" aria-labelledby="prompt">
+    <h2 id="prompt">确认重新排产？</h2>
+    <p id="explain"></p>
+    <form method="dialog">
+      <button value="cancel" autofocus>取消</button>
+      <button value="run" class="primary">确认排产</button>
+    </form>
+  </dialog>
+</body>
+</html>
