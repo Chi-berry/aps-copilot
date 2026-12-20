@@ -4,6 +4,8 @@ Ocean 排产明细页右下角的问答助手。计划员点选一行，打开�
 
 本项目使用 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 Cordis、AgentLoop、Session、LLM 适配器和原生工具注册表。依赖锁定在 dsh `0.3.0-rc.4`，通过 npm 安装。仓库包含 Ocean 模拟页面、只读排产查询服务和 [DSH Mini](docs/mini.md) 命令行入口。助手只开放排产查询工具。
 
+**准备交给另一个 Agent 适配？** 先读 [AGENTS.md](AGENTS.md) 和[适配指南](docs/agent-handoff.md)。指南提供可复制的任务模板、改动入口、接入示例和验收方法。
+
 ## 从这里开始
 
 仓库只附带合成排程。可以先用 Mini 了解一次问答如何调用工具，再打开 Ocean 页面体验选中工序和连续追问。

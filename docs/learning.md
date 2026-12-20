@@ -70,7 +70,7 @@ npm run mini:stats
 
 在完整版中，[ocean.js](../ocean/web/ocean.js) 的 `selectRow` 记录用户选中的任务。[桌宠组件](../ocean/web/copilot.js) 的 `#submit` 提交本轮问题、会话标识及可选的 `selectionId`，经过 `/ocean/api/ask`、[服务客户端](../ocean/client.js) 和 `/api/ask`。每次请求均由 [HTTP 层](../src/http.js) 验证厂区权限、批次和选中任务。模型可选择 `selected_record` 查询选中任务或关联对象，由本机解析实际编号。页面选中行与聊天结果的 `row` 是两个独立来源。
 
-本项目使用 npm 安装的 DeepSeek Harness 核心包，未改上游源码。对照上游版本 `9e7a095561` 时，可从下面的入口阅读。
+本项目使用 npm 安装的 DeepSeek Harness 核心包，未改上游源码。下面的路径以 [dsh-v0.3.0-rc.4](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.4) 为基准，方便对照本项目锁定的 dsh 版本。要改接其他系统，请先看[适配指南](agent-handoff.md)。
 
 | 宿主用到的服务 | 上游源码位置 |
 | --- | --- |
@@ -78,7 +78,7 @@ npm run mini:stats
 | SessionStore、SessionData、SessionProjection | `packages/core/session-store/src/`、`packages/session/session-projection/src/` |
 | SystemPrompt、LLM 适配器 | `packages/core/system-prompt/src/`、`packages/llm/llm/src/` |
 | Tools、NativeToolRegistry、执行管道 | `packages/core/tools/src/`、`packages/core/tools/src/pipeline.ts` |
-| AgentRegistry、AgentLoop、turn 和 step | `packages/core/agent-loop/src/index.ts`、`packages/core/agent-loop/src/agent.ts` |
+| AgentRegistry、AgentLoop、turn 和 step | `packages/core/agent/src/`、`packages/core/agent-loop/src/index.ts`、`packages/core/agent-loop/src/agent.ts` |
 
 ## 扩展练习
 
